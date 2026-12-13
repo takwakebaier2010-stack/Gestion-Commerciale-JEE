@@ -1,0 +1,17 @@
+# Java / Maven
+target/
+*.class
+*.war
+*.jar
+
+# IDE files
+nbproject/private/
+.idea/
+.vscode/
+*.iml
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+src/main/resources/db-local.properties

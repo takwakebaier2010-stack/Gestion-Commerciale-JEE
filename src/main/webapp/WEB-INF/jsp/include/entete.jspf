@@ -1,0 +1,86 @@
+<%@ page import="tn.isgt.model.*, tn.isgt.util.*, java.util.*, java.math.BigDecimal" %>
+<%
+    // Entete commune a toutes les pages : menu a gauche, barre du haut, messages
+    String ctx = request.getContextPath();
+    Utilisateur uCourant = (Utilisateur) session.getAttribute("user");
+    String titrePage = (String) request.getAttribute("titre");
+    String menuActif = (String) request.getAttribute("menu");
+    if (titrePage == null) { titrePage = ""; }
+    if (menuActif == null) { menuActif = ""; }
+
+    // Messages "flash" (affiches une seule fois)
+    String flashSucces = (String) session.getAttribute("flashSucces");
+    String flashErreur = (String) session.getAttribute("flashErreur");
+    session.removeAttribute("flashSucces");
+    session.removeAttribute("flashErreur");
+%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= Util.h(titrePage) %> - Gestion des ventes</title>
+    <link rel="stylesheet" href="<%= ctx %>/css/style.css">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="marque">
+            <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true">
+                <rect width="34" height="34" rx="11" fill="#E3F1ED"/>
+                <path d="M8 13l9-5 9 5v10l-9 5-9-5z" fill="#2F5D4E"/>
+                <path d="M8 13l9 5 9-5M17 18v10" stroke="#E3F1ED" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+                <circle cx="26" cy="9" r="4" fill="#E6C477"/>
+            </svg>
+            <div>
+                <strong>Gestion des ventes</strong>
+                <span>Commandes, livraisons, factures</span>
+            </div>
+        </div>
+        <% if (uCourant != null) { %>
+        <nav class="menu">
+            <a href="<%= ctx %>/dashboard" class="<%= menuActif.equals("dashboard") ? "actif" : "" %>">Tableau de bord</a>
+
+            <% if (Droits.autorise(uCourant, "clients", false) || Droits.autorise(uCourant, "produits", false)) { %>
+            <div class="groupe">Catalogue</div>
+            <% if (Droits.autorise(uCourant, "clients", false)) { %>
+            <a href="<%= ctx %>/clients" class="<%= menuActif.equals("clients") ? "actif" : "" %>">Clients</a>
+            <% } %>
+            <a href="<%= ctx %>/produits" class="<%= menuActif.equals("produits") ? "actif" : "" %>">Produits et stock</a>
+            <% } %>
+
+            <div class="groupe">Ventes</div>
+            <a href="<%= ctx %>/commandes" class="<%= menuActif.equals("commandes") ? "actif" : "" %>">Commandes</a>
+            <a href="<%= ctx %>/livraisons" class="<%= menuActif.equals("livraisons") ? "actif" : "" %>">Bons de livraison</a>
+            <a href="<%= ctx %>/factures" class="<%= menuActif.equals("factures") ? "actif" : "" %>">Factures</a>
+
+            <% if (Droits.autorise(uCourant, "utilisateurs", false)) { %>
+            <div class="groupe">Administration</div>
+            <a href="<%= ctx %>/utilisateurs" class="<%= menuActif.equals("utilisateurs") ? "actif" : "" %>">Utilisateurs</a>
+            <a href="<%= ctx %>/historique" class="<%= menuActif.equals("historique") ? "actif" : "" %>">Historique</a>
+            <% } %>
+        </nav>
+        <% } %>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <h1><%= Util.h(titrePage) %></h1>
+            <% if (uCourant != null) {
+                   StringBuilder roles = new StringBuilder();
+                   for (String r : uCourant.getRole().split(",")) {
+                       if (roles.length() > 0) { roles.append(", "); }
+                       roles.append(Util.libelleRole(r));
+                   }
+            %>
+            <div class="utilisateur">
+                <div class="nom"><%= Util.h(uCourant.getNomComplet()) %><br><small><%= Util.h(roles.toString()) %></small></div>
+                <a class="btn btn-clair btn-petit" href="<%= ctx %>/logout">Se déconnecter</a>
+            </div>
+            <% } %>
+        </header>
+
+        <main class="content">
+            <% if (flashSucces != null) { %><div class="message succes"><%= Util.h(flashSucces) %></div><% } %>
+            <% if (flashErreur != null) { %><div class="message erreur"><%= Util.h(flashErreur) %></div><% } %>
