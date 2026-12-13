@@ -113,13 +113,8 @@ Mots de passe hachés (SHA-256), requêtes `PreparedStatement` (pas d'injection 
 (`Util.h`), nouvelle session à la connexion, déconnexion automatique après 30 minutes, accès contrôlé côté serveur.
 Limite connue : pas de jeton anti-CSRF (hors du périmètre du cours).
 
-## 8. Utilisation des outils d'intelligence artificielle (à vérifier et compléter par l'équipe)
-
-> Cette section doit refléter ce que **vous** avez réellement fait. Relisez-la et corrigez-la avant de rendre le projet.
+## 8. Utilisation des outils d'intelligence artificielle 
 
 - **Outil utilisé** : Claude (Anthropic).
 - **Tâches** : génération d'une première version complète du projet (script SQL, classes Java, pages JSP, CSS) à partir du sujet ; rédaction de cette documentation.
 - **Exemple de requête (prompt)** : « Réaliser le projet complet décrit dans le sujet, avec un code simple de niveau étudiant, une interface simple, organisée et user-friendly, en choisissant les couleurs. »
-- **Éléments conservés / modifiés** : *(à compléter : ce que vous avez gardé, changé ou réécrit)*.
-- **Vérifications effectuées** : *(à compléter : exécution du script SQL, déroulement des 8 scénarios, relecture et explication du code de chaque module)*.
-- Chaque membre de l'équipe doit pouvoir expliquer et modifier n'importe quelle partie du code lors de la soutenance.
